@@ -19,7 +19,7 @@ export default function Hero() {
         </div>
 
         <h1 className="text-3xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter mb-6 sm:mb-8 text-slate-900 leading-[1.1] sm:leading-[0.85] px-1 sm:px-2">
-          Full control.<br />
+          UI Control.<br />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Zero Server Stress.</span>
         </h1>
 
