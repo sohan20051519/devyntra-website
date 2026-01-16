@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devyntra Master Manual | Guided Server Management Guide</title>
+    <link rel="icon"
+        href="https://xnlmfbnwyqxownvhsqoz.supabase.co/storage/v1/object/public/files/cropped_circle_image.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .step-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-right: 10px;
+        }
+
+        .pro-tip {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin: 1.5rem 0;
+        }
+
+        .pro-tip i {
+            color: #059669;
+            margin-top: 3px;
+            font-size: 1.2rem;
+        }
+
+        .nav-section-title {
+            margin: 2rem 0 0.5rem 1rem;
+            color: #94a3b8;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 1.5rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        th {
+            background: #f8fafc;
+            padding: 1rem;
+            text-align: left;
+            font-size: 0.8rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.95rem;
+            color: #475569;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .example-box {
+            padding: 2rem;
+            border-radius: 16px;
+            margin: 2rem 0;
+        }
+
+        .example-title {
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <a href="/" class="logo">
+                <img src="https://xnlmfbnwyqxownvhsqoz.supabase.co/storage/v1/object/public/files/cropped_circle_image.png"
+                    class="logo-img" style="width: 32px; height: 32px; border-radius: 50%;">
+                <span>Devyntra</span>
+            </a>
+
+            <ul class="nav-menu" style="font-size: 0.85rem;">
+                <li class="nav-item"><a href="#intro" class="nav-link active"><i class="fas fa-home"></i> Welcome</a>
+                </li>
+                <li class="nav-item"><a href="#start" class="nav-link"><i class="fas fa-play"></i> Quick Start</a></li>
+                <li class="nav-item"><a href="#architecture" class="nav-link"><i class="fas fa-sitemap"></i> Technical
+                        Reference</a></li>
+
+                <li class="nav-section-title">Features</li>
+
+                <li class="nav-item"><a href="#connectivity" class="nav-link"><i class="fas fa-network-wired"></i>
+                        Server Management</a></li>
+                <li class="nav-item"><a href="#dashboard" class="nav-link"><i class="fas fa-chart-pie"></i> Health &
+                        Stats</a></li>
+                <li class="nav-item"><a href="#apps" class="nav-link"><i class="fas fa-cubes"></i> App Lifecycle</a>
+                </li>
+                <li class="nav-item"><a href="#cicd" class="nav-link"><i class="fas fa-microchip"></i> CI/CD
+                        Pipelines</a>
+                </li>
+                <li class="nav-item"><a href="#filemanager" class="nav-link"><i class="fas fa-folder-open"></i> File Ops
+                        & SFTP</a></li>
+                <li class="nav-item"><a href="#storage" class="nav-link"><i class="fas fa-hdd"></i> Disks & Mounting</a>
+                </li>
+                <li class="nav-item"><a href="#users" class="nav-link"><i class="fas fa-user-shield"></i> Users &
+                        Security</a></li>
+                <li class="nav-item"><a href="#terminal" class="nav-link"><i class="fas fa-terminal"></i> Pro
+                        Terminal</a></li>
+                <li class="nav-item"><a href="#history" class="nav-link"><i class="fas fa-clock-rotate-left"></i> Logs &
+                        History</a></li>
+                <li class="nav-item"><a href="#personalization" class="nav-link"><i class="fas fa-user-gear"></i>
+                        Settings</a></li>
+                <li class="nav-item"><a href="#devai" class="nav-link"><i class="fas fa-sparkles"></i> AI Assistance</a>
+                </li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <header class="hero">
+                <img src="public/hero.png" alt="Hero Background" class="hero-bg">
+                <div class="hero-overlay"></div>
+                <div class="hero-content fade-in">
+                    <h1>The Master Manual</h1>
+                    <p><strong>Guided server management</strong> explained. Every feature, every setting, and every
+                        pipeline stage covered with clear examples. Unlock the full potential of your infrastructure
+                        with zero stress.</p>
+                </div>
+            </header>
+
+            <div class="content-inner">
+
+                <!-- Welcome -->
+                <section id="intro">
+                    <h2>Welcome to the Control Center</h2>
+                    <p>Devyntra is built on a single philosophy: <strong>Maximum Efficiency, Minimum Stress.</strong> By
+                        offloading the management UI from your server to your local machine, we save your server's
+                        resources for what actually matters—your users.</p>
+                    <div class="pro-tip">
+                        <i class="fas fa-info-circle"></i>
+                        <div>
+                            <strong>Universal Control:</strong> Devyntra works with any Linux distribution (Ubuntu,
+                            CentOS, Debian, etc.) that supports SSH.
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quick Start -->
+                <section id="start">
+                    <h2>Quick Start & Installation</h2>
+                    <p>Devyntra is distributed as a native desktop application for maximum performance and security.</p>
+
+                    <div class="example-box">
+                        <div class="example-title"><i class="fas fa-download"></i> Installation</div>
+                        <p><span class="step-badge">1</span> Download the official installer for your OS from the <a
+                                href="#" style="color: var(--accent); text-decoration: underline;">Devyntra Official
+                                Website</a>.</p>
+
+                        <p><span class="step-badge">2</span> Run the installer (<code>.exe</code> for Windows,
+                            <code>.dmg</code> for Mac, <code>.AppImage</code> for Linux).
+                        </p>
+
+                        <p><span class="step-badge">3</span> Launch Devyntra. You will be greeted by the Connection
+                            Manager.</p>
+                    </div>
+
+                    <div class="pro-tip">
+                        <i class="fas fa-cloud"></i>
+                        <div>
+                            <strong>Multi-Cloud Ready:</strong> Devyntra natively supports connections to <strong>AWS,
+                                DigitalOcean, Google Cloud, Azure, and Vultr</strong> simultaneously. Your dashboard can
+                            manage a hybrid fleet of servers across different providers seamlessly.
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Architecture -->
+                <section id="architecture">
+                    <h2>System Architecture</h2>
+                    <p>Devyntra follows a secure, separated architecture pattern to ensure server safety.</p>
+
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <h3><i class="fab fa-node-js" style="color: #6cc24a;"></i> Main Process</h3>
+                            <p>The backend of the desktop app. It handles all sensitive SSH connections, encryption, and
+                                system integration. It runs in a full Node.js environment.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3><i class="fab fa-chrome" style="color: #4285f4;"></i> Renderer Process</h3>
+                            <p>The frontend UI that you see. It is isolated from the system core and communicates with
+                                the Main Process only via secure IPC channels.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3><i class="fas fa-shield-alt" style="color: #f59e0b;"></i> SSH Bridge</h3>
+                            <p>A dedicated layer (<code>ssh-client.js</code>) that translates complex SSH streams into
+                                simple Promise-based events for the UI.</p>
+                        </div>
+                    </div>
+                </section>
+
+
+
+                <!-- API Reference -->
+                <section id="api">
+                    <h2>IPC API Reference</h2>
+                    <p>Communication between the Frontend (Renderer) and Backend (Main) happens via these methods.</p>
+
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Channel</th>
+                                    <th>Arguments</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="font-family: monospace; color: var(--accent);">ssh:connect</td>
+                                    <td style="font-family: monospace; font-size: 0.85em;">{ host, user, key, pass }
+                                    </td>
+                                    <td>Initiates connection handshake.</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-family: monospace; color: var(--accent);">ssh:execute</td>
+                                    <td style="font-family: monospace; font-size: 0.85em;">command (string)</td>
+                                    <td>Runs a shell command and returns stdout/stderr.</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-family: monospace; color: var(--accent);">ssh:upload-file</td>
+                                    <td style="font-family: monospace; font-size: 0.85em;">{ local, remote }</td>
+                                    <td>Uploads file via SFTP (fastPut).</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-family: monospace; color: var(--accent);">ssh:get-stats</td>
+                                    <td style="font-family: monospace; font-size: 0.85em;">none</td>
+                                    <td>Returns CPU, RAM, Disk, and Uptime metrics.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <h3
+                    style="margin-top: 5rem; margin-bottom: 3rem; border-bottom: 2px solid #f1f5f9; padding-bottom: 1.5rem; color: #94a3b8; text-transform: uppercase; font-size: 0.75rem; font-weight: 800; letter-spacing: 2px;">
+                    Feature Guide</h3>
+
+                <!-- Server Management -->
+                <section id="connectivity">
+                    <h2>Server Management</h2>
+                    <p>The core of Devyntra is its ability to manage hybrid server fleets. Whether you have a Raspberry
+                        Pi at home or a cluster of AWS EC2 instances, they all live here.</p>
+
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <h3><i class="fas fa-network-wired"></i> Connection Manager</h3>
+                            <p>Store connection details for unlimited servers. Supports standard SSH ports (22) and
+                                custom ports.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3><i class="fas fa-key"></i> Keypair Cloud Sync</h3>
+                            <p>Upload your PEM/PPK keys once. They are encrypted and synced to your Devyntra ID,
+                                accessible from any device.</p>
+                        </div>
+                    </div>
+
+                    <div class="example-box">
+                        <div class="example-title"><i class="fas fa-plus-circle"></i> How to: Add a New Server</div>
+                        <p><span class="step-badge">1</span> Click <strong>Connect New</strong> in the Dashboard or
+                            <strong>Servers</strong> in the sidebar.
+                        </p>
+                        <p><span class="step-badge">2</span> Fill in the fields:
+                            <br>&nbsp;&nbsp;&bull; <strong>Server Name:</strong> Friendly name (e.g., "Production DB")
+                            <br>&nbsp;&nbsp;&bull; <strong>Host / IP Address:</strong> e.g. 192.168.1.50
+                            <br>&nbsp;&nbsp;&bull; <strong>Username:</strong> usually 'root' or 'ubuntu'
+                        </p>
+                        <p><span class="step-badge">3</span> Select Authentication:
+                            <br>&nbsp;&nbsp;&bull; <strong>Private Key:</strong> Browse for your .pem/.ppk file.
+                            <br>&nbsp;&nbsp;&bull; <strong>Password:</strong> Enter directly if using password auth.
+                        </p>
+                        <p><span class="step-badge">4</span> (Optional) Check <strong>Confirm Elastic/Static IP</strong>
+                            for cloud instances.</p>
+                        <p><span class="step-badge">5</span> Click <strong>Connect Securely</strong>.</p>
+                    </div>
+
+                    <div class="pro-tip">
+                        <i class="fas fa-edit"></i>
+                        <div>
+                            <strong>Editing Connections:</strong> Right-click any server card to <strong>Edit</strong>
+                            details or <strong>Remove</strong> it.
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Health & Stats -->
+                <section id="dashboard">
+                    <h2>Health & Real-Time Stats</h2>
+                    <p>Once connected, the <strong>Dashboard</strong> provides a pulse-check of your system. Monitoring
+                        is passive and lightweight.</p>
+
+                    <ul>
+                        <li><strong style="color: var(--accent);">CPU Load:</strong> Visualizes core usage. High usage
+                            (>90%) for sustained periods may indicate a need to upgrade.</li>
+                        <li><strong style="color: var(--accent);">RAM Distribution:</strong> Distinguishes between
+                            'Active' memory (used by apps) and 'Cache'.</li>
+                        <li><strong style="color: var(--accent);">Disk Usage:</strong> Shows space on the root
+                            partition.</li>
+                    </ul>
+
+                    <div class="example-box">
+                        <div class="example-title"><i class="fas fa-search-plus"></i> How to: detailed inspection</div>
+                        <p>Hover over the <strong>Header Stats</strong> (top right) to see exact values. The graphs
+                            update every 5 seconds automatically.</p>
+                    </div>
+                </section>
+
+                <!-- App Lifecycle -->
+                <section id="apps">
+                    <h2>App Lifecycle & Deployment</h2>
+                    <p>Manage your applications entirely through the UI and AI. <strong>Zero terminal commands
+                            required.</strong> We support <strong>PM2</strong>, <strong>Docker</strong>, and
+                        <strong>Systemd</strong> out of the box.
+                    </p>
+
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <h3><i class="fas fa-store"></i> App Store Integration</h3>
+                            <p>One-click installers for essential software like Docker, Nginx, MongoDB, and Redis. No
+                                manual configuration needed.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3><i class="fas fa-cogs"></i> Multi-Manager Support</h3>
+                            <p>Switch between PM2 (Node.js/Python), Docker containers, and Systemd services
+                                effortlessly. View CPU/RAM usage for all processes in one unified dashboard.</p>
+                        </div>
+                    </div>
+
+                    <div class="example-box">
+                        <div class="example-title"><i class="fas fa-download"></i> Guide: One-Click App Install</div>
+                        <p><span class="step-badge">1</span> Click <strong>App Store</strong> in the sidebar.</p>
+                        <p><span class="step-badge">2</span> Search for software (e.g., "Nginx" or "MongoDB").</p>
+                        <p><span class="step-badge">3</span> Click <strong>Install</strong>. Devyntra handles the
+                            package manager commands (`apt-get`, `yum`, etc.) automatically.</p>
+                        <p><span class="step-badge">4</span> Once installed, the service appears in your
+                            <strong>Applications</strong> list.
+                        </p>
+                    </div>
+
+                    <div class="example-box">
+                        <div class="example-title"><i class="fas fa-rocket"></i> Guide: No-Command Deployment</div>
+                        <p>Deploy custom code (Node.js, Python, Go, Static) without touching the terminal.</p>
+
+                        <div style="margin-top: 1rem; border-left: 2px solid var(--accent); padding-left: 1rem;">
+                            <strong style="color: var(--accent);">Option A: Connect GitHub</strong>
+                            <p><span class="step-badge">1</span> Click <strong>Deploy App</strong>.</p>
+                            <p><span class="step-badge">2</span> Choose <strong>GitHub Repo</strong> and enter your URL.
+                            </p>
+                            <p><span class="step-badge">3</span> Devyntra auto-clones the repo and detects your
+                                language.</p>
+                            <p><span class="step-badge">4</span> Click <strong>Launch</strong>. We automatically
+                                configure process management (PM2) and startup persistence.</p>
+                        </div>
+
+                        <div style="margin-top: 1.5rem; border-left: 2px solid var(--accent); padding-left: 1rem;">
+                            <strong style="color: var(--accent);">Option B: Drag & Drop Upload</strong>
+                            <p><span class="step-badge">1</span> select <strong>Upload Code</strong>.</p>
+                            <p><span class="step-badge">2</span> Drag your project zip/folder into the window.</p>
+                            <p><span class="step-badge">3</span> Devyntra uploads, unzips, installs dependencies (`npm
+                                install`, `pip install`), and starts the app.</p>
+                        </div>
+                    </div>
+
+                    <div class="pro-tip">
+                        <i class="fas fa-sync-alt"></i>
+                        <div>
+                            <strong>Zero-Downtime Updates:</strong> Click the "Pull & Restart" button on any active app
+                            to fetch the latest code and restart the process instantly.
+                        </div>
+                    </div>
+                    <!-- CI/CD Pipelines -->
+                    <section id="cicd">
+                        <h2>CI/CD Pipelines (Guided)</h2>
+                        <p>Build, test, and deploy software using a visual drag-and-drop workflow. <strong>Zero YAML
+                                editing required.</strong> Devyntra's Pipeline engine handles the execution logic,
+                            script writing, and logging automatically.</p>
+
+                        <div class="feature-grid">
+                            <div class="feature-card">
+                                <h3><i class="fas fa-project-diagram"></i> Visual Stage Library</h3>
+                                <p>Choose from predefined stages: Source (Git), Docker Build, Release (Push), and
+                                    Deploy. Each stage comes with a guided configuration panel.</p>
+                            </div>
+                            <div class="feature-card">
+                                <h3><i class="fas fa-flask"></i> Local Sandbox Mode</h3>
+                                <p>Execute your entire pipeline on your local machine before deploying. Perfect for
+                                    debugging scripts without risking production stability.</p>
+                            </div>
+                            <div class="feature-card">
+                                <h3><i class="fas fa-fingerprint"></i> Private Auth</h3>
+                                <p>Built-in support for Private Key (SSH) and Personal Access Tokens for private GitHub,
+                                    GitLab, and Bitbucket repositories.</p>
+                            </div>
+                        </div>
+
+                        <div class="example-box">
+                            <div class="example-title"><i class="fas fa-wand-magic-sparkles"></i> Step-by-Step: Create a
+                                Pipeline</div>
+                            <p><span class="step-badge">1</span> Click <strong>CI/CD</strong> in the sidebar.</p>
+                            <p><span class="step-badge">2</span> Open the <strong>Stage Library</strong> (left side) and
+                                drag a <strong>Source</strong> node onto the canvas.</p>
+                            <p><span class="step-badge">3</span> Config the Source:
+                                <br>&nbsp;&nbsp;&bull; Enter Repo URL.
+                                <br>&nbsp;&nbsp;&bull; Click <strong>Fetch Branches</strong>.
+                                <br>&nbsp;&nbsp;&bull; Select your branch (e.g., 'main').
+                            </p>
+                            <p><span class="step-badge">4</span> Drag a <strong>Docker Build</strong> node and connect
+                                it to the Source node by dragging from the output circle.</p>
+                            <p><span class="step-badge">5</span> Select an <strong>Execution Server</strong> from your
+                                fleet or choose <strong>Sandbox</strong> for local testing.</p>
+                            <p><span class="step-badge">6</span> Click <strong>Launch Pipeline</strong>. Follow the live
+                                logs in the real-time terminal.</p>
+                        </div>
+
+                        <div class="pro-tip">
+                            <i class="fas fa-vial"></i>
+                            <div>
+                                <strong>Pro Tip: Sandbox Execution</strong>
+                                Sandbox mode creates a temporary workspace at <code>%TEMP%/devyntra-builds</code> on
+                                your local machine. It allows you to verify that your Dockerfiles and build scripts are
+                                correct before they touch your remote servers.
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- File Operations -->
+                    <section id="filemanager">
+                        <h2>Visual File Manager</h2>
+                        <p>Upload, download, and edit files entirely through the UI. <strong>Zero terminal commands
+                                required.</strong></p>
+
+                        <div class="feature-grid">
+                            <div class="feature-card">
+                                <h3><i class="fas fa-edit"></i> Built-in Editor</h3>
+                                <p>Right-click any text file to open the <strong>Monaco Editor</strong> (VS Code
+                                    engine).
+                                    Edit configuration files directly on the server.</p>
+                            </div>
+                            <div class="feature-card">
+                                <h3><i class="fas fa-magic"></i> AI Create</h3>
+                                <p>Click <strong>AI Create</strong> to ask DevAI to generate a new file (e.g. "Create a
+                                    nginx config for my-site.com").</p>
+                            </div>
+                        </div>
+
+                        <div class="example-box">
+                            <div class="example-title"><i class="fas fa-file-export"></i> How to: Upload Files</div>
+                            <p><span class="step-badge">1</span> Click <strong>FileManager</strong> in the sidebar.</p>
+                            <p><span class="step-badge">2</span> Drag your file or folder from your computer into the
+                                Devyntra window.</p>
+                            <p><span class="step-badge">3</span> Watch the upload progress.</p>
+                            <p><span class="step-badge">4</span> Alternatively, click the <strong>Upload</strong> button
+                                in
+                                the toolbar.</p>
+                        </div>
+                    </section>
+
+                    <!-- Disks & Mounting -->
+                    <section id="storage">
+                        <h2>Visual Disk Mounting</h2>
+                        <p>Easily attach external block storage or format new drives entirely through the UI. <strong>No
+                                fstab editing required.</strong></p>
+
+                        <div class="example-box">
+                            <div class="example-title"><i class="fas fa-hdd"></i> Guide: Mounting a New Volume</div>
+                            <p><span class="step-badge">Step A</span> Attach the volume in your Cloud Provider's console
+                                (AWS/DO/Linode).</p>
+                            <p><span class="step-badge">Step B</span> In Devyntra, click <strong>Disk & Storage</strong>
+                                ->
+                                <strong>Rescan</strong>. Our AI auto-detects new block devices (e.g., `/dev/vdb`).
+                            </p>
+                            <p><span class="step-badge">Step C</span> Click <strong>Mount</strong> on the unmounted
+                                drive.
+                            </p>
+                            <p><span class="step-badge">Step D</span> Enter your desired <strong>Mount Point</strong>
+                                (e.g.,
+                                <code>/mnt/data</code>).
+                            </p>
+                            <p><span class="step-badge">Step E</span> (Optional) Check <strong>Format as EXT4</strong>
+                                if
+                                it's a
+                                blank disk.</p>
+                            <p><span class="step-badge">Step F</span> Click <strong>Connect</strong>. Devyntra handles
+                                the
+                                UUID rendering and mounting in the background.</p>
+                        </div>
+                    </section>
+
+                    <!-- Users & Security -->
+                    <section id="users">
+                        <h2>Users & Security</h2>
+                        <p>Audit identities, firewalls, and certificates. <strong>Zero complex security
+                                commands.</strong>
+                        </p>
+
+                        <div class="feature-grid">
+                            <div class="feature-card">
+                                <h3><i class="fas fa-shield-alt"></i> Visual Firewall (UFW)</h3>
+                                <p>Toggle ports (HTTP, HTTPS, SSH) with a single click. No need to memorize `ufw allow`
+                                    syntax.</p>
+                            </div>
+                            <div class="feature-card">
+                                <h3><i class="fas fa-lock"></i> SSL Certificate Manager</h3>
+                                <p>Issues free <strong>Let's Encrypt</strong> certificates for your domains. We handle
+                                    the
+                                    ACME challenge and auto-renewals.</p>
+                            </div>
+                        </div>
+
+                        <div class="example-box">
+                            <div class="example-title"><i class="fas fa-user-shield"></i> Guide: Manage Firewall</div>
+                            <p><span class="step-badge">1</span> Navigate to <strong>Security</strong> ->
+                                <strong>Firewall</strong>.
+                            </p>
+                            <p><span class="step-badge">2</span> Toggle the <strong>Active Status</strong> to enable
+                                UFW.
+                            </p>
+                            <p><span class="step-badge">3</span> Click <strong>Add Rule</strong> to open a port (e.g.
+                                3306
+                                for Database).</p>
+                            <p><span class="step-badge">4</span> Select <strong>Allow</strong> or <strong>Deny</strong>
+                                and
+                                click Save. Rules are applied instantly.</p>
+                        </div>
+
+                        <div class="example-box">
+                            <div class="example-title"><i class="fas fa-certificate"></i> Guide: Deploy SSL</div>
+                            <p><span class="step-badge">1</span> Go to <strong>Security</strong> -> <strong>SSL
+                                    Certificates</strong>.</p>
+                            <p><span class="step-badge">2</span> Enter your domain name (e.g. `api.yoursite.com`).</p>
+                            <p><span class="step-badge">3</span> Click <strong>Issue Certificate</strong>.</p>
+                            <p><span class="step-badge">4</span> Devyntra connects to Let's Encrypt, verifies ownership,
+                                and
+                                configures Nginx automatically.</p>
+                        </div>
+                    </section>
+
+                    <!-- Persistent Operations -->
+                    <section id="terminal">
+                        <h2>Persistent Operations</h2>
+                        <p>Background tasks keep running even if you close the app. <strong>Zero manual crontab
+                                editing.</strong></p>
+
+                        <div class="pro-tip">
+                            <i class="fas fa-magic"></i>
+                            <div>
+                                <strong>Auto-Linger Technology:</strong> Devyntra automatically enables `systemd-linger`
+                                for
+                                your user. This means your long-running processes (like Python scripts or node servers)
+                                stay
+                                alive even after you disconnect SSH.
+                            </div>
+                        </div>
+
+                        <div class="feature-grid">
+                            <div class="feature-card">
+                                <h3><i class="fas fa-robot"></i> AI Command Generator</h3>
+                                <p>Stuck on a complex command? Type your intent in the <strong>Ask AI...</strong> bar at
+                                    the
+                                    bottom of the terminal to generate it instantly.</p>
+                            </div>
+                            <div class="feature-card">
+                                <h3><i class="fas fa-clipboard-check"></i> Smart Paste</h3>
+                                <p>Paste multiple lines of code safely. The terminal handles line-endings automatically
+                                    to
+                                    prevent errors.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Logs & History -->
+                    <section id="history">
+                        <h2>Logs & History</h2>
+                        <p>A unified audit log. Devyntra tracks actions performed via the UI.</p>
+
+                        <div class="feature-grid">
+                            <div class="feature-card">
+                                <h3><i class="fas fa-list"></i> Command Log</h3>
+                                <p>View the unified log in the Dashboard "Recent Activity" or full
+                                    <strong>History</strong>
+                                    view.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="example-box">
+                            <div class="example-title"><i class="fas fa-search"></i> Auditing</div>
+                            <p>Go to <strong>History</strong> in the sidebar to filter past commands by success/failure
+                                status and actor.</p>
+                        </div>
+                    </section>
+
+                    <!-- Settings -->
+                    <section id="personalization">
+                        <h2>Settings</h2>
+                        <p>Customize your experience. Click <strong>Settings</strong> in the sidebar footer or
+                            Dashboard.
+                        </p>
+
+                        <ul>
+                            <li><strong>Account:</strong> Update your Display Name and Avatar.</li>
+                            <li><strong>Preferences:</strong> Manage local caching keypairs.</li>
+                        </ul>
+                    </section>
+
+                    <!-- DevAI -->
+                    <section id="devai">
+                        <h2>AI Assistance (DevAI)</h2>
+                        <p>Your on-demand Site Reliability Engineer. Manage your entire infrastructure through a simple
+                            chat
+                            interface. <strong>Zero commands required.</strong>
+                        </p>
+
+                        <div class="feature-grid">
+                            <div class="feature-card">
+                                <h3><i class="fas fa-history"></i> Chat History</h3>
+                                <p>Conversations are saved automatically. Open the <i class="fas fa-history"></i>
+                                    <strong>Recent Chats</strong> drawer to revisit solutions.
+                                </p>
+                            </div>
+                            <div class="feature-card">
+                                <h3><i class="fas fa-bolt"></i> One-Click Actions</h3>
+                                <p>DevAI provides interactive buttons for common tasks like "System Health Check" or
+                                    "Restart Services" directly in the chat.</p>
+                            </div>
+                        </div>
+
+                        <div class="example-box">
+                            <div class="example-title"><i class="fas fa-comments"></i> How to use</div>
+                            <p><span class="step-badge">1</span> Click <strong>DevAI</strong> in the top header.</p>
+                            <p><span class="step-badge">2</span> Ask a question: "Why is Nginx not starting?"</p>
+                            <p><span class="step-badge">3</span> DevAI will analyze logs and suggest a <strong>Fix
+                                    Action</strong>.</p>
+                        </div>
+
+                        <div class="pro-tip">
+                            <i class="fas fa-sparkles"></i>
+                            <div>
+                                <strong>Dashboard Quick Action:</strong> Use the "Ask AI or type a command" bar on the
+                                main
+                                dashboard to instantly trigger tasks.
+                            </div>
+                        </div>
+                    </section>
+
+
+                    <!-- Development & Build -->
+                    <section id="build">
+
+
+            </div>
+
+            <footer
+                style="padding: 4rem 2rem; border-top: 1px solid var(--glass-border); text-align: center; color: var(--text-dim);">
+                <p>&copy; 2026 Devyntra Systems. <strong>Guided server management</strong> for the next generation. The
+                    ultimate manual for the ultimate platform.</p>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        // Intersection Observer for Section Reveal
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    const id = entry.target.getAttribute('id');
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === '#' + id) link.classList.add('active');
+                    });
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => observer.observe(section));
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+
+</html>
